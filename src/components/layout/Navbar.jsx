@@ -98,32 +98,46 @@ export default function Navbar() {
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="fixed inset-0 z-40 bg-dark-charcoal pt-24 pb-8 px-4 flex flex-col md:hidden overflow-y-auto"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            className="fixed inset-0 z-40 bg-dark-charcoal/90 backdrop-blur-xl pt-24 pb-8 px-4 flex flex-col md:hidden overflow-y-auto"
           >
-            <div className="flex flex-col space-y-6 items-center flex-grow justify-center">
-              {navLinks.map((link) => (
-                <NavLink
+            <div className="flex flex-col space-y-8 items-center flex-grow justify-center">
+              {navLinks.map((link, idx) => (
+                <motion.div
                   key={link.path}
-                  to={link.path}
-                  className={({ isActive }) =>
-                    cn(
-                      'text-2xl font-heading tracking-widest transition-colors',
-                      isActive ? 'text-gold' : 'text-gray-300'
-                    )
-                  }
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.1 * idx }}
                 >
-                  {link.name}
-                </NavLink>
+                  <NavLink
+                    to={link.path}
+                    className={({ isActive }) =>
+                      cn(
+                        'text-3xl font-heading tracking-widest transition-colors block text-center',
+                        isActive ? 'text-gold' : 'text-gray-300 hover:text-white'
+                      )
+                    }
+                  >
+                    {link.name}
+                  </NavLink>
+                </motion.div>
               ))}
-              <Link
-                to="/contact#reservation"
-                className="mt-8 bg-gold text-dark-charcoal px-8 py-3 rounded-sm text-lg font-semibold tracking-wide uppercase w-full max-w-xs text-center"
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1 * navLinks.length }}
+                className="w-full max-w-xs mt-8"
               >
-                Reserve Table
-              </Link>
+                <Link
+                  to="/contact#reservation"
+                  className="block bg-gold text-dark-charcoal px-8 py-4 rounded-sm text-lg font-bold tracking-widest uppercase w-full text-center shadow-[0_8px_30px_rgb(212,175,55,0.3)]"
+                >
+                  Reserve Table
+                </Link>
+              </motion.div>
             </div>
           </motion.div>
         )}

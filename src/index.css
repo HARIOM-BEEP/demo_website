@@ -1,21 +1,24 @@
 @import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
 
 @theme {
-  --color-dark-charcoal: #1C1C1C;
-  --color-dark-gray: #2A2A2A;
+  --color-dark-charcoal: #111111;
+  --color-dark-gray: #1A1A1A;
   --color-white: #FFFFFF;
   --color-gold: #D4AF37;
-  --color-gold-hover: #C5A028;
+  --color-gold-hover: #F3E5AB;
   --color-warm-brown: #8B5A2B;
-  --color-soft-cream: #F5F5DC;
+  --color-soft-cream: #FDFBF7;
   
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-heading: 'Outfit', 'Playfair Display', serif;
+  --font-heading: 'Playfair Display', 'Outfit', serif;
 }
 
 @layer base {
   body {
     @apply bg-dark-charcoal text-soft-cream font-sans antialiased selection:bg-gold selection:text-dark-charcoal;
+    background-image: radial-gradient(circle at 50% 0%, #1a1a1a 0%, #111111 70%);
+    background-attachment: fixed;
   }
   
   h1, h2, h3, h4, h5, h6 {
@@ -26,11 +29,11 @@
 /* Custom Utilities for micro-animations and scrollbars */
 @layer utilities {
   .glass-panel {
-    @apply bg-dark-gray/80 backdrop-blur-md border border-white/10 shadow-xl;
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)];
   }
   
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-gold to-warm-brown;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-gold via-[#F3E5AB] to-gold;
   }
 
   .scrollbar-hide::-webkit-scrollbar {
@@ -40,4 +43,9 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+  
+  .lux-shadow {
+    box-shadow: 0 10px 40px -10px rgba(212,175,55,0.15);
+  }
 }
+

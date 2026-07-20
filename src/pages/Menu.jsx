@@ -47,15 +47,15 @@ export default function Menu() {
         </div>
 
         {/* Categories */}
-        <div className="flex flex-wrap justify-center gap-4 mb-16">
+        <div className="flex overflow-x-auto whitespace-nowrap justify-start md:justify-center gap-4 mb-16 pb-4 scrollbar-hide px-2">
           {menuCategories.map((category) => (
             <button
               key={category}
               onClick={() => setActiveCategory(category)}
-              className={`px-6 py-2 rounded-full text-sm font-semibold tracking-wider uppercase transition-all duration-300 ${
+              className={`px-6 py-2.5 rounded-full text-sm font-semibold tracking-wider uppercase transition-all duration-300 flex-shrink-0 ${
                 activeCategory === category
-                  ? 'bg-gold text-dark-charcoal shadow-lg'
-                  : 'bg-dark-gray text-gray-300 hover:bg-dark-gray/80 hover:text-white border border-white/10'
+                  ? 'bg-gold text-dark-charcoal shadow-[0_4px_14px_0_rgba(212,175,55,0.39)]'
+                  : 'bg-white/5 text-gray-300 hover:bg-white/10 hover:text-white border border-white/10'
               }`}
             >
               {category}

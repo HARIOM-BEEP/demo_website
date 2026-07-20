@@ -29,18 +29,18 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease: 'easeOut' }}
           >
-            <span className="text-gold tracking-[0.3em] uppercase text-sm font-semibold mb-4 block">A Culinary Masterpiece</span>
-            <h1 className="text-5xl md:text-7xl lg:text-8xl text-white mb-6 leading-tight">
+            <span className="text-gold tracking-[0.3em] uppercase text-xs md:text-sm font-semibold mb-6 block">A Culinary Masterpiece</span>
+            <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl text-white mb-8 leading-[1.1]">
               Where Taste Meets <br />
               <span className="text-gradient italic">Elegance</span>
             </h1>
-            <p className="text-gray-300 text-lg md:text-xl max-w-2xl mx-auto mb-10 font-light">
+            <p className="text-gray-300 text-base sm:text-lg md:text-xl max-w-2xl mx-auto mb-12 font-light">
               Immerse yourself in a symphony of flavors crafted with passion, precision, and the finest ingredients from around the world.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-6">
               <Link
                 to="/contact#reservation"
-                className="bg-gold hover:bg-gold-hover text-dark-charcoal px-8 py-4 rounded-sm text-sm font-bold tracking-widest uppercase transition-all duration-300 transform hover:-translate-y-1 w-full sm:w-auto text-center"
+                className="bg-gold hover:bg-gold-hover text-dark-charcoal px-8 py-4 rounded-sm text-sm font-bold tracking-widest uppercase transition-all duration-300 transform hover:-translate-y-1 w-full sm:w-auto text-center shadow-[0_8px_30px_rgb(212,175,55,0.3)]"
               >
                 Reserve Table
               </Link>
