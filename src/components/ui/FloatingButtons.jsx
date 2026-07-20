@@ -22,7 +22,7 @@ export default function FloatingButtons() {
       {/* Call Button */}
       <a
         href="#"
-        className="w-14 h-14 bg-dark-gray text-gold border border-gold/30 rounded-full flex items-center justify-center shadow-lg hover:scale-110 hover:bg-gold hover:text-dark-charcoal transition-all duration-300"
+        className="w-14 h-14 bg-white text-terracotta border border-terracotta/30 rounded-full flex items-center justify-center shadow-lg hover:scale-110 hover:bg-terracotta hover:text-white transition-all duration-300"
         aria-label="Call Us"
         onClick={(e) => {
           e.preventDefault();
@@ -35,7 +35,7 @@ export default function FloatingButtons() {
       {/* Reserve Table Button (Mobile Only) */}
       <Link
         to="/contact#reservation"
-        className="md:hidden w-14 h-14 bg-gold text-dark-charcoal rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform duration-300"
+        className="md:hidden w-14 h-14 bg-terracotta text-white rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform duration-300"
         aria-label="Reserve Table"
       >
         <CalendarDays className="w-6 h-6" />

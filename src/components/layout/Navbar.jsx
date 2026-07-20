@@ -37,7 +37,7 @@ export default function Navbar() {
         className={cn(
           'fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out',
           isScrolled
-            ? 'bg-dark-charcoal/95 backdrop-blur-md shadow-lg py-4'
+            ? 'bg-white/95 backdrop-blur-md shadow-sm py-4'
             : 'bg-transparent py-6'
         )}
       >
@@ -46,9 +46,9 @@ export default function Navbar() {
             {/* Logo */}
             <Link
               to="/"
-              className="text-2xl font-heading font-bold tracking-wider text-white hover:text-gold transition-colors"
+              className={cn("text-2xl font-heading font-bold tracking-wider transition-colors", isScrolled ? "text-forest hover:text-terracotta" : "text-white hover:text-white/80")}
             >
-              AURA <span className="text-gold font-light">DINING</span>
+              AURA <span className="font-light italic">DINING</span>
             </Link>
 
             {/* Desktop Navigation */}
@@ -60,8 +60,8 @@ export default function Navbar() {
                     to={link.path}
                     className={({ isActive }) =>
                       cn(
-                        'text-sm uppercase tracking-widest font-medium transition-colors hover:text-gold',
-                        isActive ? 'text-gold' : 'text-gray-300'
+                        'text-sm uppercase tracking-widest font-medium transition-colors',
+                        isActive ? (isScrolled ? 'text-terracotta' : 'text-white font-bold') : (isScrolled ? 'text-earth-muted hover:text-forest' : 'text-white/80 hover:text-white')
                       )
                     }
                   >
@@ -71,7 +71,7 @@ export default function Navbar() {
               </div>
               <Link
                 to="/contact#reservation"
-                className="bg-gold hover:bg-gold-hover text-dark-charcoal px-6 py-2.5 rounded-sm text-sm font-semibold tracking-wide uppercase transition-all duration-300 transform hover:-translate-y-0.5 shadow-[0_4px_14px_0_rgba(212,175,55,0.39)]"
+                className="bg-terracotta hover:bg-terracotta-hover text-white px-6 py-2.5 rounded-full text-sm font-semibold tracking-wide uppercase transition-all duration-300 transform hover:-translate-y-0.5 shadow-md"
               >
                 Reserve Table
               </Link>
@@ -81,7 +81,7 @@ export default function Navbar() {
             <div className="md:hidden">
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="text-gray-300 hover:text-white p-2"
+                className={cn("p-2 transition-colors", isScrolled ? "text-forest" : "text-white")}
               >
                 {isMobileMenuOpen ? (
                   <X className="h-6 w-6" />
@@ -102,7 +102,7 @@ export default function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 bg-dark-charcoal/90 backdrop-blur-xl pt-24 pb-8 px-4 flex flex-col md:hidden overflow-y-auto"
+            className="fixed inset-0 z-40 bg-earth-bg/95 backdrop-blur-xl pt-24 pb-8 px-4 flex flex-col md:hidden overflow-y-auto"
           >
             <div className="flex flex-col space-y-8 items-center flex-grow justify-center">
               {navLinks.map((link, idx) => (
@@ -117,7 +117,7 @@ export default function Navbar() {
                     className={({ isActive }) =>
                       cn(
                         'text-3xl font-heading tracking-widest transition-colors block text-center',
-                        isActive ? 'text-gold' : 'text-gray-300 hover:text-white'
+                        isActive ? 'text-terracotta' : 'text-earth-muted hover:text-forest'
                       )
                     }
                   >
@@ -133,7 +133,7 @@ export default function Navbar() {
               >
                 <Link
                   to="/contact#reservation"
-                  className="block bg-gold text-dark-charcoal px-8 py-4 rounded-sm text-lg font-bold tracking-widest uppercase w-full text-center shadow-[0_8px_30px_rgb(212,175,55,0.3)]"
+                  className="block bg-terracotta text-white px-8 py-4 rounded-full text-lg font-bold tracking-widest uppercase w-full text-center shadow-lg"
                 >
                   Reserve Table
                 </Link>

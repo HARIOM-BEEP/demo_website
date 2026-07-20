@@ -13,7 +13,7 @@ import Contact from './pages/Contact';
 
 function App() {
   return (
-    <div className="relative min-h-screen flex flex-col selection:bg-gold selection:text-dark-charcoal">
+    <div className="relative min-h-screen flex flex-col">
       <DemoRibbon />
       <Navbar />
       
