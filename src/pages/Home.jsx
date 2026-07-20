@@ -1,209 +1,161 @@
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Star, Clock, MapPin } from 'lucide-react';
+import { ArrowRight, Clock, MapPin, Shell, Sparkles, Star } from 'lucide-react';
+
+const dishes = [
+  {
+    name: 'Aegean Seafood Platter',
+    desc: 'Charred prawns, sea bass, mussels, lemon oil, and oregano from the islands.',
+    price: '$48',
+    image: 'https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?q=80&w=2070&auto=format&fit=crop'
+  },
+  {
+    name: 'Santorini Tomato Mezze',
+    desc: 'Whipped feta, capers, basil, olive crumb, and sun-warmed tomato fritters.',
+    price: '$22',
+    image: 'https://images.unsplash.com/photo-1546039907-7fa05f864c02?q=80&w=2069&auto=format&fit=crop'
+  },
+  {
+    name: 'Lamb Souvlaki Royale',
+    desc: 'Olive-wood grilled lamb, herb yogurt, roasted peppers, and warm flatbread.',
+    price: '$38',
+    image: 'https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?q=80&w=2080&auto=format&fit=crop'
+  }
+];
 
 export default function Home() {
   return (
-    <div className="bg-dark-charcoal min-h-screen">
+    <div className="bg-coast-bg min-h-screen overflow-hidden">
       <Helmet>
-        <title>Aura Dining | Premium Fine Dining Experience</title>
-        <meta name="description" content="Experience the pinnacle of culinary artistry at Aura Dining. Premium fine dining with exceptional ambiance and globally inspired cuisine." />
+        <title>Thalassa Santorini | Mediterranean Coastal Restaurant</title>
+        <meta name="description" content="A Santorini-inspired luxury Mediterranean restaurant with coastal seafood, airy whitewashed dining, and Aegean hospitality." />
       </Helmet>
 
-      {/* Hero Section */}
-      <section className="relative h-screen flex items-center justify-center overflow-hidden">
+      <section className="relative min-h-screen flex items-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img
-            src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=2070&auto=format&fit=crop"
-            alt="Luxury restaurant interior"
-            className="w-full h-full object-cover opacity-40"
-            loading="lazy"
+            src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=2073&auto=format&fit=crop"
+            alt="Santorini-inspired ocean view"
+            className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-dark-charcoal via-dark-charcoal/50 to-transparent"></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-ocean-deep/80 via-ocean/40 to-white/15"></div>
+          <div className="absolute inset-x-0 bottom-0 h-44 bg-coast-bg rounded-t-[55%]"></div>
         </div>
 
-        <div className="relative z-10 text-center px-4 max-w-5xl mx-auto mt-20">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease: 'easeOut' }}
-          >
-            <span className="text-gold tracking-[0.3em] uppercase text-xs md:text-sm font-semibold mb-6 block">A Culinary Masterpiece</span>
-            <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl text-white mb-8 leading-[1.1]">
-              Where Taste Meets <br />
-              <span className="text-gradient italic">Elegance</span>
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease: 'easeOut' }}
+          className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-28 w-full"
+        >
+          <div className="max-w-3xl text-white">
+            <span className="inline-flex items-center gap-2 text-sand tracking-[0.28em] uppercase text-xs md:text-sm font-semibold mb-6">
+              <Shell className="h-4 w-4" /> Santorini Luxury Dining
+            </span>
+            <h1 className="text-5xl sm:text-6xl md:text-8xl leading-[0.95] text-white mb-8">
+              Thalassa <span className="block italic text-sand">Santorini</span>
             </h1>
-            <p className="text-gray-300 text-base sm:text-lg md:text-xl max-w-2xl mx-auto mb-12 font-light">
-              Immerse yourself in a symphony of flavors crafted with passion, precision, and the finest ingredients from around the world.
+            <p className="text-white/86 text-base sm:text-lg md:text-xl max-w-2xl mb-10 leading-relaxed">
+              Whitewashed arches, ocean-blue evenings, olive oil, citrus, and flame-grilled Mediterranean plates served with caldera-side ease.
             </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-6">
-              <Link
-                to="/contact#reservation"
-                className="bg-gold hover:bg-gold-hover text-dark-charcoal px-8 py-4 rounded-sm text-sm font-bold tracking-widest uppercase transition-all duration-300 transform hover:-translate-y-1 w-full sm:w-auto text-center shadow-[0_8px_30px_rgb(212,175,55,0.3)]"
-              >
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+              <Link to="/contact#reservation" className="bg-terracotta hover:bg-terracotta-hover text-white px-8 py-4 rounded-full text-sm font-bold tracking-widest uppercase transition-all duration-300 text-center shadow-[0_14px_34px_rgba(197,102,66,0.35)]">
                 Reserve Table
               </Link>
-              <Link
-                to="/menu"
-                className="bg-transparent border border-white text-white hover:bg-white hover:text-dark-charcoal px-8 py-4 rounded-sm text-sm font-bold tracking-widest uppercase transition-all duration-300 transform hover:-translate-y-1 w-full sm:w-auto text-center flex items-center justify-center"
-              >
+              <Link to="/menu" className="bg-white/15 border border-white/60 text-white hover:bg-white hover:text-ocean-deep px-8 py-4 rounded-full text-sm font-bold tracking-widest uppercase transition-all duration-300 text-center inline-flex items-center justify-center">
                 View Menu <ArrowRight className="ml-2 w-4 h-4" />
               </Link>
             </div>
-          </motion.div>
+          </div>
+        </motion.div>
+
+        <motion.div className="hidden lg:block absolute right-12 bottom-24 z-10 glass-panel rounded-[2rem] p-5 w-72 soft-float" initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5 }}>
+          <img src="https://images.unsplash.com/photo-1559847844-5315695dadae?q=80&w=2080&auto=format&fit=crop" alt="Mediterranean seafood plate" className="h-44 w-full object-cover rounded-[1.5rem] mb-4" />
+          <p className="text-sm uppercase tracking-widest text-ocean font-semibold">Tonight's Catch</p>
+          <h3 className="text-2xl">Lemon-herb sea bass</h3>
+        </motion.div>
+      </section>
+
+      <section className="relative -mt-10 pb-24 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4">
+          {[
+            ['Caldera Terrace', 'Open-air tables, white linen, and sunset-facing service.', MapPin],
+            ['Daily Catch', 'Seafood arrives each morning from sustainable coastal markets.', Sparkles],
+            ['Golden Hour', 'Aperitivo from 4 PM with spritzes, olives, and mezze.', Clock],
+          ].map(([title, text, Icon], index) => (
+            <motion.div
+              key={title}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.12 }}
+              className="coastal-card rounded-[1.75rem] p-7 soft-float-delay"
+            >
+              <Icon className="h-7 w-7 text-terracotta mb-4" />
+              <h3 className="text-2xl mb-2">{title}</h3>
+              <p className="text-coast-muted text-sm leading-relaxed">{text}</p>
+            </motion.div>
+          ))}
         </div>
       </section>
 
-      {/* About Preview */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-          >
-            <span className="text-gold tracking-widest uppercase text-sm font-semibold mb-2 block">Our Story</span>
-            <h2 className="text-4xl md:text-5xl text-white mb-6">A Legacy of <br/>Culinary Excellence</h2>
-            <p className="text-gray-400 leading-relaxed mb-6">
-              Founded on the belief that dining is more than just eating, it's an experience. At Aura Dining, we blend traditional techniques with modern innovation to create dishes that tantalize the senses and leave a lasting impression.
+      <section className="wave-section py-24 px-4 sm:px-6 lg:px-8 bg-white">
+        <div className="relative max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+          <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }}>
+            <span className="text-ocean tracking-widest uppercase text-sm font-semibold mb-3 block">Whitewashed & Wild</span>
+            <h2 className="text-4xl md:text-6xl mb-6">Aegean calm, coastal fire, and olive grove warmth.</h2>
+            <p className="text-coast-muted leading-relaxed mb-6">
+              Thalassa Santorini blends luxury service with the breezy generosity of a Mediterranean table. Expect handmade breads, bright herbs, amphora-aged wines, and seafood finished over olive wood.
             </p>
-            <p className="text-gray-400 leading-relaxed mb-8">
-              Every ingredient is carefully sourced, every plate meticulously designed, and every moment curated to ensure your time with us is nothing short of extraordinary.
-            </p>
-            <Link to="/about" className="text-gold hover:text-white uppercase tracking-widest text-sm font-semibold inline-flex items-center transition-colors">
-              Discover Our Journey <ArrowRight className="ml-2 w-4 h-4" />
+            <Link to="/about" className="text-terracotta hover:text-ocean-deep uppercase tracking-widest text-sm font-semibold inline-flex items-center transition-colors">
+              Discover The Story <ArrowRight className="ml-2 w-4 h-4" />
             </Link>
           </motion.div>
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="relative"
-          >
-            <img
-              src="https://images.unsplash.com/photo-1600891964092-4316c288032e?q=80&w=2070&auto=format&fit=crop"
-              alt="Chef preparing a dish"
-              className="w-full h-[600px] object-cover rounded-sm shadow-2xl"
-              loading="lazy"
-            />
-            <div className="absolute -bottom-8 -left-8 bg-dark-gray p-8 border border-white/10 shadow-xl hidden md:block">
-              <p className="text-4xl font-heading text-gold mb-1">15+</p>
-              <p className="text-sm text-gray-400 uppercase tracking-widest">Years of<br/>Excellence</p>
+          <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="relative">
+            <img src="https://images.unsplash.com/photo-1515443961218-a51367888e4b?q=80&w=2070&auto=format&fit=crop" alt="Mediterranean terrace dining" className="w-full h-[560px] object-cover rounded-[3rem] lux-shadow" loading="lazy" />
+            <div className="absolute -bottom-7 -left-2 md:-left-8 bg-white rounded-[2rem] p-7 shadow-xl border border-ocean/10">
+              <p className="text-4xl font-heading text-ocean mb-1">18</p>
+              <p className="text-xs text-coast-muted uppercase tracking-widest">Caldera-inspired<br />signature plates</p>
             </div>
           </motion.div>
         </div>
       </section>
 
-      {/* Featured Dishes */}
-      <section className="py-24 bg-dark-gray/50 px-4 sm:px-6 lg:px-8">
+      <section className="py-24 px-4 sm:px-6 lg:px-8 coastal-texture">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <span className="text-gold tracking-widest uppercase text-sm font-semibold mb-2 block">Chef's Special</span>
-            <h2 className="text-4xl md:text-5xl text-white">Signature Creations</h2>
+          <div className="text-center mb-14">
+            <span className="text-terracotta tracking-widest uppercase text-sm font-semibold mb-3 block">Chef's Coastline</span>
+            <h2 className="text-4xl md:text-6xl">Signature Mediterranean Plates</h2>
           </div>
-
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              {
-                name: 'Truffle Mushroom Risotto',
-                desc: 'Arborio rice, wild mushrooms, black truffle shavings, aged parmesan.',
-                price: '$32',
-                image: 'https://images.unsplash.com/photo-1633337474564-1d94ecbc9cd9?q=80&w=2071&auto=format&fit=crop'
-              },
-              {
-                name: 'Pan-Seared Scallops',
-                desc: 'Hokkaido scallops, cauliflower purée, crispy pancetta, micro greens.',
-                price: '$45',
-                image: 'https://images.unsplash.com/photo-1626200419199-391ae4be7a41?q=80&w=2090&auto=format&fit=crop'
-              },
-              {
-                name: 'Wagyu Beef Tenderloin',
-                desc: 'Grade A5 Wagyu, potato fondant, glazed asparagus, red wine jus.',
-                price: '$85',
-                image: 'https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=2069&auto=format&fit=crop'
-              }
-            ].map((dish, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.2 }}
-                className="group cursor-pointer"
-              >
-                <div className="overflow-hidden rounded-sm mb-6 relative">
-                  <img
-                    src={dish.image}
-                    alt={dish.name}
-                    className="w-full h-80 object-cover transform group-hover:scale-110 transition-transform duration-700"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
-                    <span className="text-white font-heading text-2xl">{dish.price}</span>
-                  </div>
+            {dishes.map((dish, idx) => (
+              <motion.div key={dish.name} initial={{ opacity: 0, y: 26 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: idx * 0.14 }} className="group coastal-card rounded-[2rem] overflow-hidden">
+                <div className="overflow-hidden">
+                  <img src={dish.image} alt={dish.name} className="w-full h-72 object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
                 </div>
-                <div className="text-center">
-                  <h3 className="text-xl text-white font-heading mb-2">{dish.name}</h3>
-                  <p className="text-gray-400 text-sm leading-relaxed">{dish.desc}</p>
+                <div className="p-7">
+                  <div className="flex items-start justify-between gap-4 mb-3">
+                    <h3 className="text-2xl">{dish.name}</h3>
+                    <span className="text-terracotta font-bold">{dish.price}</span>
+                  </div>
+                  <p className="text-coast-muted text-sm leading-relaxed">{dish.desc}</p>
                 </div>
               </motion.div>
             ))}
           </div>
-
-          <div className="text-center mt-12">
-            <Link to="/menu" className="inline-block bg-transparent border border-gold text-gold hover:bg-gold hover:text-dark-charcoal px-8 py-3 rounded-sm text-sm font-semibold tracking-widest uppercase transition-all duration-300">
-              Explore Full Menu
-            </Link>
-          </div>
         </div>
       </section>
 
-      {/* Reviews Snapshot */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <span className="text-gold tracking-widest uppercase text-sm font-semibold mb-2 block">Testimonials</span>
-          <h2 className="text-4xl md:text-5xl text-white">Guest Experiences</h2>
-        </div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="glass-panel p-8 rounded-sm">
-            <div className="flex text-gold mb-4">
-              {[...Array(5)].map((_, i) => <Star key={i} className="w-5 h-5 fill-current" />)}
-            </div>
-            <p className="text-gray-300 italic mb-6 leading-relaxed">
-              "An absolutely phenomenal dining experience. The attention to detail in every dish is remarkable. The ambiance is perfect for a romantic anniversary dinner. Highly recommend the Wagyu!"
-            </p>
-            <div className="flex items-center">
-              <div className="w-12 h-12 bg-gray-700 rounded-full flex items-center justify-center text-white font-bold mr-4">
-                SJ
-              </div>
-              <div>
-                <p className="text-white font-semibold">Sarah Jenkins</p>
-                <p className="text-gray-500 text-sm">Local Guide</p>
-              </div>
-            </div>
+      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-white">
+        <div className="max-w-5xl mx-auto glass-panel rounded-[3rem] p-8 md:p-12 text-center">
+          <div className="flex justify-center text-sand mb-5">
+            {[...Array(5)].map((_, i) => <Star key={i} className="w-5 h-5 fill-current stroke-terracotta text-terracotta" />)}
           </div>
-          
-          <div className="glass-panel p-8 rounded-sm">
-            <div className="flex text-gold mb-4">
-              {[...Array(5)].map((_, i) => <Star key={i} className="w-5 h-5 fill-current" />)}
-            </div>
-            <p className="text-gray-300 italic mb-6 leading-relaxed">
-              "The service was impeccable and the food was divine. Every course was a work of art. The sommelier's recommendations paired perfectly with our meals. Will definitely return."
-            </p>
-            <div className="flex items-center">
-              <div className="w-12 h-12 bg-gray-700 rounded-full flex items-center justify-center text-white font-bold mr-4">
-                MR
-              </div>
-              <div>
-                <p className="text-white font-semibold">Michael Robertson</p>
-                <p className="text-gray-500 text-sm">Food Critic</p>
-              </div>
-            </div>
-          </div>
+          <p className="text-2xl md:text-4xl font-heading italic leading-tight mb-7">
+            "It feels like stepping into a private Santorini terrace, except the food somehow steals the view."
+          </p>
+          <p className="text-coast-muted uppercase tracking-widest text-xs">Guest tasting note</p>
         </div>
       </section>
     </div>

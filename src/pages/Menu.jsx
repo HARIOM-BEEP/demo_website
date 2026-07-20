@@ -1,61 +1,52 @@
 import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Leaf, Flame } from 'lucide-react';
+import { Flame, Leaf, Waves } from 'lucide-react';
 
-const menuCategories = ['All', 'Starters', 'Main Course', 'Indian', 'Chinese', 'Italian', 'South Indian', 'Desserts', 'Beverages'];
+const menuCategories = ['All', 'Mezze', 'Seafood', 'From The Grill', 'Garden', 'Desserts', 'Drinks'];
 
 const menuItems = [
-  { id: 1, category: 'Starters', name: 'Crispy Calamari', desc: 'Lightly dusted calamari served with lemon aioli.', price: '$14', isVeg: false, isPopular: true, image: 'https://images.unsplash.com/photo-1599487405705-8dc6f8274712?q=80&w=2070&auto=format&fit=crop' },
-  { id: 2, category: 'Starters', name: 'Bruschetta al Pomodoro', desc: 'Grilled ciabatta rubbed with garlic and topped with tomatoes.', price: '$12', isVeg: true, isPopular: false, image: 'https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?q=80&w=2071&auto=format&fit=crop' },
-  { id: 3, category: 'Main Course', name: 'Grilled Salmon', desc: 'Atlantic salmon fillet with roasted asparagus and lemon butter sauce.', price: '$28', isVeg: false, isPopular: true, image: 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?q=80&w=1974&auto=format&fit=crop' },
-  { id: 4, category: 'Indian', name: 'Butter Chicken', desc: 'Tender chicken marinated in spices and yogurt, served in a creamy tomato sauce.', price: '$22', isVeg: false, isPopular: true, image: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?q=80&w=2070&auto=format&fit=crop' },
-  { id: 5, category: 'Indian', name: 'Paneer Tikka Masala', desc: 'Grilled paneer cubes immersed in a rich spiced gravy.', price: '$18', isVeg: true, isPopular: false, image: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?q=80&w=2157&auto=format&fit=crop' },
-  { id: 6, category: 'Chinese', name: 'Kung Pao Chicken', desc: 'Spicy, stir-fried Chinese dish made with cubes of chicken, peanuts, vegetables.', price: '$19', isVeg: false, isPopular: false, image: 'https://plus.unsplash.com/premium_photo-1661600135899-2313685e1355?q=80&w=2070&auto=format&fit=crop' },
-  { id: 7, category: 'Italian', name: 'Margherita Pizza', desc: 'Classic pizza with San Marzano tomatoes, mozzarella cheese, and fresh basil.', price: '$16', isVeg: true, isPopular: true, image: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?q=80&w=2069&auto=format&fit=crop' },
-  { id: 8, category: 'South Indian', name: 'Masala Dosa', desc: 'Crispy rice and lentil crepe stuffed with spiced potato filling.', price: '$14', isVeg: true, isPopular: true, image: 'https://images.unsplash.com/photo-1610192773928-769492193b2a?q=80&w=2071&auto=format&fit=crop' },
-  { id: 9, category: 'Desserts', name: 'Tiramisu', desc: 'Coffee-flavored Italian dessert with mascarpone cheese.', price: '$10', isVeg: true, isPopular: true, image: 'https://images.unsplash.com/photo-1571115177098-24ec42ed204d?q=80&w=1974&auto=format&fit=crop' },
-  { id: 10, category: 'Beverages', name: 'Mango Lassi', desc: 'A refreshing blend of yogurt, water, spices and mango puree.', price: '$6', isVeg: true, isPopular: false, image: 'https://images.unsplash.com/photo-1546171753-97d7676e4602?q=80&w=1974&auto=format&fit=crop' },
+  { id: 1, category: 'Mezze', name: 'Whipped Feta & Honey', desc: 'Barrel-aged feta, thyme honey, sesame, warm pita.', price: '$16', isVeg: true, isPopular: true, image: 'https://images.unsplash.com/photo-1625944230945-1b7dd3b949ab?q=80&w=2070&auto=format&fit=crop' },
+  { id: 2, category: 'Mezze', name: 'Santorini Tomato Fritters', desc: 'Sweet tomatoes, mint, capers, and lemon yogurt.', price: '$15', isVeg: true, isPopular: false, image: 'https://images.unsplash.com/photo-1546039907-7fa05f864c02?q=80&w=2069&auto=format&fit=crop' },
+  { id: 3, category: 'Seafood', name: 'Lemon Sea Bass', desc: 'Whole grilled sea bass, oregano oil, fennel, charred lemon.', price: '$42', isVeg: false, isPopular: true, image: 'https://images.unsplash.com/photo-1559847844-5315695dadae?q=80&w=2080&auto=format&fit=crop' },
+  { id: 4, category: 'Seafood', name: 'Aegean Prawn Saganaki', desc: 'Prawns, tomato, ouzo, garlic, feta, and basil.', price: '$34', isVeg: false, isPopular: true, image: 'https://images.unsplash.com/photo-1625944525533-473f1a3d54e7?q=80&w=2070&auto=format&fit=crop' },
+  { id: 5, category: 'From The Grill', name: 'Lamb Souvlaki Royale', desc: 'Olive-wood grilled lamb, peppers, herb yogurt, flatbread.', price: '$38', isVeg: false, isPopular: true, image: 'https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?q=80&w=2080&auto=format&fit=crop' },
+  { id: 6, category: 'From The Grill', name: 'Charred Octopus', desc: 'Smoked paprika, chickpea puree, parsley, and olive tapenade.', price: '$36', isVeg: false, isPopular: false, image: 'https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?q=80&w=2070&auto=format&fit=crop' },
+  { id: 7, category: 'Garden', name: 'Caldera Village Salad', desc: 'Cucumber, tomato, olives, feta, peppers, and oregano vinaigrette.', price: '$18', isVeg: true, isPopular: true, image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?q=80&w=2084&auto=format&fit=crop' },
+  { id: 8, category: 'Garden', name: 'Olive Grove Risotto', desc: 'Lemon, zucchini, basil, olive oil, and aged kefalotyri.', price: '$26', isVeg: true, isPopular: false, image: 'https://images.unsplash.com/photo-1633337474564-1d94ecbc9cd9?q=80&w=2071&auto=format&fit=crop' },
+  { id: 9, category: 'Desserts', name: 'Pistachio Baklava Sundae', desc: 'Honey pastry, vanilla cream, pistachio, sea-salt caramel.', price: '$13', isVeg: true, isPopular: true, image: 'https://images.unsplash.com/photo-1519676867240-f03562e64548?q=80&w=2070&auto=format&fit=crop' },
+  { id: 10, category: 'Drinks', name: 'Aegean Spritz', desc: 'Citrus, fig leaf, sparkling wine, and a briny olive finish.', price: '$15', isVeg: true, isPopular: false, image: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?q=80&w=2070&auto=format&fit=crop' },
 ];
 
 export default function Menu() {
   const [activeCategory, setActiveCategory] = useState('All');
-
-  const filteredItems = activeCategory === 'All' 
-    ? menuItems 
-    : menuItems.filter(item => item.category === activeCategory);
+  const filteredItems = activeCategory === 'All' ? menuItems : menuItems.filter((item) => item.category === activeCategory);
 
   return (
-    <div className="bg-dark-charcoal min-h-screen pt-32 pb-24">
+    <div className="bg-coast-bg min-h-screen pt-32 pb-24 coastal-texture">
       <Helmet>
-        <title>Menu | Aura Dining</title>
-        <meta name="description" content="Explore our exquisite menu featuring Starters, Main Courses, Indian, Chinese, Italian cuisines, and delightful desserts." />
+        <title>Menu | Thalassa Santorini</title>
+        <meta name="description" content="Explore Mediterranean mezze, seafood, grilled specialties, desserts, and coastal cocktails at Thalassa Santorini." />
       </Helmet>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Header */}
         <div className="text-center mb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <span className="text-gold tracking-widest uppercase text-sm font-semibold mb-4 block">Culinary Delights</span>
-            <h1 className="text-5xl md:text-6xl text-white mb-6">Our Menu</h1>
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
+            <span className="text-ocean tracking-widest uppercase text-sm font-semibold mb-4 inline-flex items-center gap-2"><Waves className="h-4 w-4" /> Aegean Menu</span>
+            <h1 className="text-5xl md:text-7xl mb-6">Coastal Plates</h1>
+            <p className="text-coast-muted max-w-2xl mx-auto">Bright mezze, sustainable seafood, olive-wood grills, and desserts kissed with honey and pistachio.</p>
           </motion.div>
         </div>
 
-        {/* Categories */}
-        <div className="flex overflow-x-auto whitespace-nowrap justify-start md:justify-center gap-4 mb-16 pb-4 scrollbar-hide px-2">
+        <div className="flex overflow-x-auto whitespace-nowrap justify-start md:justify-center gap-3 mb-14 pb-4 scrollbar-hide px-2">
           {menuCategories.map((category) => (
             <button
               key={category}
               onClick={() => setActiveCategory(category)}
-              className={`px-6 py-2.5 rounded-full text-sm font-semibold tracking-wider uppercase transition-all duration-300 flex-shrink-0 ${
+              className={`px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase transition-all duration-300 flex-shrink-0 border ${
                 activeCategory === category
-                  ? 'bg-gold text-dark-charcoal shadow-[0_4px_14px_0_rgba(212,175,55,0.39)]'
-                  : 'bg-white/5 text-gray-300 hover:bg-white/10 hover:text-white border border-white/10'
+                  ? 'bg-ocean text-white border-ocean shadow-[0_8px_20px_rgba(8,119,168,0.24)]'
+                  : 'bg-white/75 text-coast-muted hover:bg-white hover:text-ocean-deep border-ocean/10'
               }`}
             >
               {category}
@@ -63,56 +54,31 @@ export default function Menu() {
           ))}
         </div>
 
-        {/* Menu Grid */}
-        <motion.div 
-          layout
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-        >
+        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           <AnimatePresence>
             {filteredItems.map((item) => (
-              <motion.div
-                key={item.id}
-                layout
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.3 }}
-                className="glass-panel rounded-sm overflow-hidden group flex flex-col h-full"
-              >
+              <motion.div key={item.id} layout initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.94 }} transition={{ duration: 0.3 }} className="coastal-card rounded-[2rem] overflow-hidden group flex flex-col h-full">
                 <div className="relative h-56 overflow-hidden">
-                  <img
-                    src={item.image}
-                    alt={item.name}
-                    className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
-                    loading="lazy"
-                  />
+                  <img src={item.image} alt={item.name} className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" loading="lazy" />
                   <div className="absolute top-4 right-4 flex flex-col gap-2">
-                    {item.isPopular && (
-                      <span className="bg-gold text-dark-charcoal text-xs font-bold px-3 py-1 rounded-full flex items-center shadow-md">
-                        <Flame className="w-3 h-3 mr-1" /> Popular
-                      </span>
-                    )}
-                    <span className={`text-xs font-bold px-3 py-1 rounded-full flex items-center shadow-md text-white ${item.isVeg ? 'bg-green-600' : 'bg-red-600'}`}>
-                      {item.isVeg ? <Leaf className="w-3 h-3 mr-1" /> : <div className="w-2 h-2 rounded-full bg-white mr-1.5" />}
-                      {item.isVeg ? 'Veg' : 'Non-Veg'}
+                    {item.isPopular && <span className="bg-terracotta text-white text-xs font-bold px-3 py-1 rounded-full flex items-center shadow-md"><Flame className="w-3 h-3 mr-1" /> Popular</span>}
+                    <span className={`text-xs font-bold px-3 py-1 rounded-full flex items-center shadow-md text-white ${item.isVeg ? 'bg-olive' : 'bg-ocean'}`}>
+                      {item.isVeg ? <Leaf className="w-3 h-3 mr-1" /> : <Waves className="w-3 h-3 mr-1" />}
+                      {item.isVeg ? 'Garden' : 'Sea'}
                     </span>
                   </div>
                 </div>
-                
                 <div className="p-6 flex flex-col flex-grow">
-                  <div className="flex justify-between items-start mb-4">
-                    <h3 className="text-xl text-white font-heading">{item.name}</h3>
-                    <span className="text-gold font-bold text-lg">{item.price}</span>
+                  <div className="flex justify-between items-start gap-4 mb-4">
+                    <h3 className="text-2xl">{item.name}</h3>
+                    <span className="text-terracotta font-bold text-lg">{item.price}</span>
                   </div>
-                  <p className="text-gray-400 text-sm leading-relaxed flex-grow">
-                    {item.desc}
-                  </p>
+                  <p className="text-coast-muted text-sm leading-relaxed flex-grow">{item.desc}</p>
                 </div>
               </motion.div>
             ))}
           </AnimatePresence>
         </motion.div>
-
       </div>
     </div>
   );

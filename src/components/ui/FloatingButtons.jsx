@@ -22,7 +22,7 @@ export default function FloatingButtons() {
       {/* Call Button */}
       <a
         href="#"
-        className="w-14 h-14 bg-white text-terracotta border border-terracotta/30 rounded-full flex items-center justify-center shadow-lg hover:scale-110 hover:bg-terracotta hover:text-white transition-all duration-300"
+        className="w-14 h-14 bg-white text-ocean border border-ocean/20 rounded-full flex items-center justify-center shadow-lg hover:scale-110 hover:bg-ocean hover:text-white transition-all duration-300"
         aria-label="Call Us"
         onClick={(e) => {
           e.preventDefault();

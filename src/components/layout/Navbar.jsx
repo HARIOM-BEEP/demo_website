@@ -37,7 +37,7 @@ export default function Navbar() {
         className={cn(
           'fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out',
           isScrolled
-            ? 'bg-white/95 backdrop-blur-md shadow-sm py-4'
+            ? 'bg-white/92 backdrop-blur-md shadow-[0_10px_30px_rgba(7,90,127,0.08)] py-4'
             : 'bg-transparent py-6'
         )}
       >
@@ -46,9 +46,9 @@ export default function Navbar() {
             {/* Logo */}
             <Link
               to="/"
-              className={cn("text-2xl font-heading font-bold tracking-wider transition-colors", isScrolled ? "text-forest hover:text-terracotta" : "text-white hover:text-white/80")}
+              className={cn("text-2xl font-heading font-bold tracking-wide transition-colors", isScrolled ? "text-ocean-deep hover:text-terracotta" : "text-white hover:text-sand")}
             >
-              AURA <span className="font-light italic">DINING</span>
+              THALASSA <span className="font-light italic">SANTORINI</span>
             </Link>
 
             {/* Desktop Navigation */}
@@ -61,7 +61,7 @@ export default function Navbar() {
                     className={({ isActive }) =>
                       cn(
                         'text-sm uppercase tracking-widest font-medium transition-colors',
-                        isActive ? (isScrolled ? 'text-terracotta' : 'text-white font-bold') : (isScrolled ? 'text-earth-muted hover:text-forest' : 'text-white/80 hover:text-white')
+                        isActive ? (isScrolled ? 'text-terracotta' : 'text-white font-bold') : (isScrolled ? 'text-coast-muted hover:text-ocean-deep' : 'text-white/85 hover:text-white')
                       )
                     }
                   >
@@ -71,7 +71,7 @@ export default function Navbar() {
               </div>
               <Link
                 to="/contact#reservation"
-                className="bg-terracotta hover:bg-terracotta-hover text-white px-6 py-2.5 rounded-full text-sm font-semibold tracking-wide uppercase transition-all duration-300 transform hover:-translate-y-0.5 shadow-md"
+                className="bg-terracotta hover:bg-terracotta-hover text-white px-6 py-2.5 rounded-full text-sm font-semibold tracking-wide uppercase transition-all duration-300 transform hover:-translate-y-0.5 shadow-[0_10px_24px_rgba(197,102,66,0.25)]"
               >
                 Reserve Table
               </Link>
@@ -81,7 +81,7 @@ export default function Navbar() {
             <div className="md:hidden">
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className={cn("p-2 transition-colors", isScrolled ? "text-forest" : "text-white")}
+                className={cn("p-2 transition-colors", isScrolled ? "text-ocean-deep" : "text-white")}
               >
                 {isMobileMenuOpen ? (
                   <X className="h-6 w-6" />
@@ -102,7 +102,7 @@ export default function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 bg-earth-bg/95 backdrop-blur-xl pt-24 pb-8 px-4 flex flex-col md:hidden overflow-y-auto"
+            className="fixed inset-0 z-40 bg-coast-bg/95 backdrop-blur-xl pt-24 pb-8 px-4 flex flex-col md:hidden overflow-y-auto coastal-texture"
           >
             <div className="flex flex-col space-y-8 items-center flex-grow justify-center">
               {navLinks.map((link, idx) => (
@@ -117,7 +117,7 @@ export default function Navbar() {
                     className={({ isActive }) =>
                       cn(
                         'text-3xl font-heading tracking-widest transition-colors block text-center',
-                        isActive ? 'text-terracotta' : 'text-earth-muted hover:text-forest'
+                        isActive ? 'text-terracotta' : 'text-coast-muted hover:text-ocean-deep'
                       )
                     }
                   >
