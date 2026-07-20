@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  --color-dark-charcoal: #1C1C1C;
+  --color-dark-gray: #2A2A2A;
+  --color-white: #FFFFFF;
+  --color-gold: #D4AF37;
+  --color-gold-hover: #C5A028;
+  --color-warm-brown: #8B5A2B;
+  --color-soft-cream: #F5F5DC;
+  
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Outfit', 'Playfair Display', serif;
+}
+
+@layer base {
+  body {
+    @apply bg-dark-charcoal text-soft-cream font-sans antialiased selection:bg-gold selection:text-dark-charcoal;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-tight;
+  }
+}
+
+/* Custom Utilities for micro-animations and scrollbars */
+@layer utilities {
+  .glass-panel {
+    @apply bg-dark-gray/80 backdrop-blur-md border border-white/10 shadow-xl;
+  }
+  
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-gold to-warm-brown;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
