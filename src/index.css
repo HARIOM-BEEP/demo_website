@@ -1,47 +1,127 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap');
 @import "tailwindcss";
 
-@theme {
-  --color-earth-bg: #F9F8F6;
-  --color-earth-surface: #FFFFFF;
-  --color-earth-text: #2C2C2C;
-  --color-earth-muted: #6B7280;
-  --color-forest: #1A3625;
-  --color-terracotta: #C05621;
-  --color-terracotta-hover: #9C4221;
-  
+:root {
+  /* Santorini-inspired palette */
+  --ocean-blue: #0B67A4;        /* primary ocean blue */
+  --ocean-deep: #064E7B;        /* deeper accent */
+  --white: #FFFFFF;
+  --sand-beige: #F5E9DA;       /* warm light background */
+  --olive-green: #708238;      /* herb/olive accents */
+  --terracotta: #C76B3C;       /* warm accent */
+  --text-dark: #0F172A;        /* deep text for readability */
+  --text-muted: #64748B;
+
   --font-sans: 'Montserrat', system-ui, -apple-system, sans-serif;
   --font-heading: 'Cormorant Garamond', serif;
 }
 
-@layer base {
-  body {
-    @apply bg-earth-bg text-earth-text font-sans antialiased selection:bg-terracotta selection:text-white;
-  }
-  
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-heading tracking-tight text-forest;
-  }
+/* Utility helpers for theme colors */
+.text-primary { color: var(--ocean-deep); }
+.text-accent { color: var(--terracotta); }
+.text-olive { color: var(--olive-green); }
+.text-muted { color: var(--text-muted); }
+.bg-sand { background-color: var(--sand-beige); }
+.bg-white-soft { background-color: rgba(255,255,255,0.9); }
+.bg-ocean { background: linear-gradient(180deg, rgba(11,103,164,0.06), rgba(11,103,164,0.03)); }
+.border-olive { border-color: rgba(112,130,56,0.12); }
+
+/* Coastal texture (very subtle grain) */
+.coastal-texture { background-image: radial-gradient(rgba(0,0,0,0.02) 1px, transparent 1px); background-size: 12px 12px; }
+
+/* Curved sections for soft shapes */
+.curved-section { border-top-left-radius: 48px; border-top-right-radius: 48px; overflow: hidden; }
+
+/* Wave background using SVG data URI placed at bottom for a subtle wave divider */
+.wave-divider {
+  position: relative;
+}
+.wave-divider::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 120px;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23ffffff' fill-opacity='1' d='M0,96L48,101.3C96,107,192,117,288,144C384,171,480,213,576,202.7C672,192,768,128,864,106.7C960,85,1056,107,1152,144C1248,181,1344,235,1392,261.3L1440,288L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
 }
 
-@layer utilities {
-  .glass-panel {
-    @apply bg-white/80 backdrop-blur-xl border border-white/60 shadow-[0_8px_30px_rgb(0,0,0,0.04)] rounded-2xl;
-  }
-  
-  .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-forest to-terracotta;
-  }
-
-  .scrollbar-hide::-webkit-scrollbar {
-    display: none;
-  }
-  .scrollbar-hide {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-  
-  .lux-shadow {
-    box-shadow: 0 10px 40px -10px rgba(26,54,37,0.15);
-  }
+/* Hero wave overlay for airy ocean feel */
+.hero-wave {
+  position: relative;
+  overflow: hidden;
 }
+.hero-wave::before {
+  content: '';
+  position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(245,233,218,0.55) 70%);
+  pointer-events: none;
+}
+.hero-wave .hero-image { position: absolute; inset: 0; object-fit: cover; width: 100%; height: 100%; filter: saturate(1.02) contrast(1.02); }
+.hero-content { position: relative; z-index: 10; }
+
+/* Glass and panel styles tuned for bright design */
+.glass-panel { background: rgba(255,255,255,0.85); backdrop-filter: blur(8px); border: 1px solid rgba(11,103,164,0.06); box-shadow: 0 8px 32px rgba(2,6,23,0.06); border-radius: 16px; }
+
+/* Accent buttons */
+.btn-primary {
+  background: linear-gradient(90deg, var(--ocean-blue), var(--ocean-deep));
+  color: var(--white);
+  padding: .9rem 1.75rem;
+  border-radius: 12px;
+  font-weight: 700;
+  box-shadow: 0 8px 30px rgba(11,103,164,0.12);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.btn-primary:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(11,103,164,0.14); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--ocean-deep);
+  padding: .85rem 1.6rem;
+  border-radius: 12px;
+  border: 1px solid rgba(112,130,56,0.12);
+  font-weight: 700;
+}
+
+/* Floating soft animations */
+@keyframes floaty {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0px); }
+}
+.floaty { animation: floaty 6s ease-in-out infinite; }
+
+/* Card for menu items */
+.food-card { border-radius: 16px; overflow: hidden; background: var(--white); box-shadow: 0 8px 30px rgba(2,6,23,0.06); }
+.food-card .overlay { background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.2) 100%); }
+
+/* Gradient text for headings */
+.text-gradient { background: linear-gradient(90deg, var(--ocean-deep), var(--olive-green)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Minor utility tweaks */
+.text-contrast { color: var(--text-dark); }
+.text-muted { color: var(--text-muted); }
+
+/* Keep some legacy utility compatibility used across components */
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Legacy token mappings (compatibility layer) */
+.text-gold { color: var(--terracotta); }
+.bg-gold { background: var(--terracotta); }
+.border-gold { border-color: rgba(199,107,60,0.12); }
+.bg-gold-hover { background: #B85732; }
+
+.text-forest { color: var(--ocean-deep); }
+.text-terracotta { color: var(--terracotta); }
+.bg-terracotta { background: var(--terracotta); }
+.bg-terracotta-hover { background: #A64F2F; }
+
+/* Dark/neutral fallbacks used across components */
+.bg-dark-charcoal { background-color: rgba(15,23,42,0.9); }
+.bg-dark-gray { background-color: rgba(15,23,42,0.06); }
+.text-earth-muted { color: var(--text-muted); }
+.bg-earth-bg { background-color: var(--sand-beige); }
+.text-earth-text { color: var(--text-dark); }
+
